@@ -846,6 +846,14 @@ fbq('init','META_PIXEL_ID');fbq('track','PageView');
   .koda-card__img,.related__img,.k3b-card__img{transition:none!important;transform:none!important;filter:none!important}
   .koda-card:hover .koda-card__img,.related__card:hover .related__img,.k3b-card:hover .k3b-card__img{transform:none!important;filter:none!important}
 }
+/* K3B skincare grid — every product rests on one shared line, as if standing on one table.
+   Image sizes are unchanged. Each render has a different empty margin under the product, so
+   bottom-aligning the files alone would not line the products up: --sit (set per product in
+   K3B_PRODUCTS, as a % of the image's own height) drops each one by exactly that margin. */
+.k3b-grid .k3b-card__imgslot{align-items:flex-end}
+.k3b-grid .k3b-card__img{transform:translateY(var(--sit,0%));transform-origin:50% calc(100% - var(--sit,0%))}
+.k3b-grid .k3b-card:hover .k3b-card__img{transform:translateY(var(--sit,0%)) scale(1.06)}
+@media(prefers-reduced-motion:reduce){.k3b-grid .k3b-card__img,.k3b-grid .k3b-card:hover .k3b-card__img{transform:translateY(var(--sit,0%))!important}}
 </style>
 </head>
 <body>
@@ -3882,11 +3890,11 @@ const KODA_PRODUCTS=[
   {id:'koda-cacao',name:'CACAO',slug:'cacao',ritual:'The Clarity Ritual',    price:6.50, ingredients:'Reishi · Vetiver',      tagline:'Focus, without the noise.',     img:"CACAO CAN Final Website Ready.png",                                           detail:'prod-koda-cacao'}
 ];
 const K3B_PRODUCTS=[
-  {id:'k3b-face',img:'products/k3b-moisturizer.webp',name:'Tri-Lipid Barrier Moisturizer',tag:'Daily Barrier Ritual',price:83,ingredients:'Gotu Kola · Moringa · Amaranth',body:'Kokum-led daily facial moisturizer. 50 ml. Fragrance-free. AM/PM.',detail:'prod-k3b-everyday-magic'},
-  {id:'k3b-sun',img:'products/k3b-mineral-veil.webp',name:'Mineral Veil Sunscreen',tag:'Daily Protection',price:53,ingredients:'Zinc Oxide · Kokum · Amaranth · Saffron',body:'Mineral sunscreen with kokum-rich lipids. Sheer on skin. Made for the everyday ritual.',detail:'prod-k3b-mineral-veil'},
-  {id:'k3b-body',img:'products/k3b-ghee.png',name:'Kokum Body Cream',tag:'Daily Body Moisturization',price:63,ingredients:'Kokum · Mango Butter · Saffron · Gotu Kola',body:'Kokum-led daily body moisturizer. Ghee-textured. Saffron-infused.',detail:'prod-k3b-face-body-ghee'},
-  {id:'k3b-oil',img:'products/k3b-body-oil2.png',name:'Kokum Ritual Body Oil',tag:'Waterless Body Oil',price:73,ingredients:'Squalane · MCT Oil · Kokum · Neroli · Tulsi',body:'Waterless kokum body oil. Dry-touch. Satin finish.',detail:'prod-k3b-kokum-body-oil'},
-  {id:'k3b-serum',img:'products/k3b-elixir.webp',name:'Phyto-Lipid Ritual Elixir',tag:'Facial Ritual Oil',price:93,ingredients:'Broccoli Seed · Bakuchiol · Manjistha · Vetiver',body:'Waterless botanical facial oil with bakuchiol. 30 ml. Velvet-glide. Made for facial massage.',detail:'prod-k3b-ruby-serum'}
+  {id:'k3b-face',img:'products/k3b-moisturizer.webp',sit:15.5,name:'Tri-Lipid Barrier Moisturizer',tag:'Daily Barrier Ritual',price:83,ingredients:'Gotu Kola · Moringa · Amaranth',body:'Kokum-led daily facial moisturizer. 50 ml. Fragrance-free. AM/PM.',detail:'prod-k3b-everyday-magic'},
+  {id:'k3b-sun',img:'products/k3b-mineral-veil.webp',sit:10.0,name:'Mineral Veil Sunscreen',tag:'Daily Protection',price:53,ingredients:'Zinc Oxide · Kokum · Amaranth · Saffron',body:'Mineral sunscreen with kokum-rich lipids. Sheer on skin. Made for the everyday ritual.',detail:'prod-k3b-mineral-veil'},
+  {id:'k3b-body',img:'products/k3b-ghee.png',sit:3.8,name:'Kokum Body Cream',tag:'Daily Body Moisturization',price:63,ingredients:'Kokum · Mango Butter · Saffron · Gotu Kola',body:'Kokum-led daily body moisturizer. Ghee-textured. Saffron-infused.',detail:'prod-k3b-face-body-ghee'},
+  {id:'k3b-oil',img:'products/k3b-body-oil2.png',sit:1.6,name:'Kokum Ritual Body Oil',tag:'Waterless Body Oil',price:73,ingredients:'Squalane · MCT Oil · Kokum · Neroli · Tulsi',body:'Waterless kokum body oil. Dry-touch. Satin finish.',detail:'prod-k3b-kokum-body-oil'},
+  {id:'k3b-serum',img:'products/k3b-elixir.webp',sit:11.4,name:'Phyto-Lipid Ritual Elixir',tag:'Facial Ritual Oil',price:93,ingredients:'Broccoli Seed · Bakuchiol · Manjistha · Vetiver',body:'Waterless botanical facial oil with bakuchiol. 30 ml. Velvet-glide. Made for facial massage.',detail:'prod-k3b-ruby-serum'}
 ];
 const K3B_TOOLS=[
   {id:'k3b-wand',name:'Dual Kansa Wand',tag:'Kansa Ritual Instrument',price:68,body:'Purpose-built kansa ritual instrument. Two hand-finished domes for intentional facial massage.',detail:'prod-k3b-kansa-wand'},
@@ -4287,7 +4295,7 @@ function buildK3bGrid(){
     d.className='k3b-card';
     if(p.detail){d.style.cursor='pointer';d.onclick=()=>switchView(p.detail);}
     d.innerHTML=`
-      <div class="k3b-card__imgslot">${p.img?`<img class="k3b-card__img" src="${p.img}" alt="K3B ${p.name}" loading="eager" decoding="async" onerror="this.style.display='none'"/>`:''}</div>
+      <div class="k3b-card__imgslot">${p.img?`<img class="k3b-card__img" style="--sit:${p.sit||0}%" src="${p.img}" alt="K3B ${p.name}" loading="eager" decoding="async" onerror="this.style.display='none'"/>`:''}</div>
       <p class="k3b-card__tag">${p.tag}</p>
       <p class="k3b-card__name">${p.name}</p>
       <div class="k3b-card__rule"></div>
