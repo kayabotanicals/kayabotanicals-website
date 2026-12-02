@@ -126,16 +126,6 @@ class SetText {
 }
 
 export async function onRequest(context) {
-  // The K3B Skin Scan lives at k3bapothecary.com/scan. All three domains share
-  // this Pages project, so send /scan on drinkkoda.com / kayabotanicals.com there.
-  try {
-    const u = new URL(context.request.url);
-    const b = SITE[u.hostname.toLowerCase()];
-    if ((b === 'koda' || b === 'brand') && /^\/scan(\/|$)/i.test(u.pathname)) {
-      return Response.redirect('https://k3bapothecary.com' + u.pathname + u.search, 301);
-    }
-  } catch (e) { /* fall through */ }
-
   const response = await context.next();
 
   try {

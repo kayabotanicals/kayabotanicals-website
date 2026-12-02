@@ -26,6 +26,3 @@ dist/
 
 # Cloudflare
 .wrangler/
-
-# K3B Skin Scan (/scan): the Expo build ships its icon font + images under assets/node_modules
-!scan/assets/node_modules/
